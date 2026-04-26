@@ -1,0 +1,59 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.head {
+  margin-bottom: 1rem;
+}
+.head h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+}
+.subhead {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.plot-area {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.side {
+  flex: 0 0 auto;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: #374151;
+}
+
+.sub-area {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 900px) {
+  .row {
+    flex-direction: column;
+  }
+  .side {
+    width: 100%;
+  }
+  .side app-control-panel {
+    max-width: none;
+  }
+}

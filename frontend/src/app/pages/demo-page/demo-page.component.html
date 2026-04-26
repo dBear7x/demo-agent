@@ -1,0 +1,38 @@
+<div class="page">
+  <header class="head">
+    <h1>正弦叠加与傅里叶分解 Demo</h1>
+    <p class="subhead">后端：ASP.NET + MongoDB；前端：Angular + ECharts</p>
+  </header>
+
+  <div class="row">
+    <section class="plot-area">
+      <h2 class="section-title">主图（可点击曲线或图例选择）</h2>
+      <app-main-plot
+        [signals]="loadedSignals()"
+        [selectedId]="selectedId()"
+        (select)="onSelect($event)"
+      />
+    </section>
+    <aside class="side">
+      <app-control-panel
+        [signals]="loadedSignals()"
+        [selectedId]="selectedId()"
+        [status]="decompForPanel().status"
+        [error]="decompForPanel().err"
+        [canLoadResult]="canLoadDecompResult()"
+        [loadBusy]="loadBusy()"
+        [decomposeDisabled]="decomposeDisabled()"
+        [resultBusy]="false"
+        (loadClick)="load()"
+        (decomposeClick)="decompose()"
+        (loadResultClick)="showDecompositionResult()"
+        (selectSignal)="onSelect($event)"
+      />
+    </aside>
+  </div>
+
+  <section class="sub-area">
+    <h2 class="section-title">分解结果（10 个子图，竖向排列）</h2>
+    <app-decomposition-plots [components]="resultComponents() ?? []" />
+  </section>
+</div>

@@ -1,0 +1,45 @@
+<div class="panel">
+  <h2>功能区</h2>
+  <p class="hint">先「加载」生成曲线；在左侧图例或下表中选中一条，再「分解」。</p>
+
+  <div class="actions">
+    <button type="button" class="primary" [disabled]="loadBusy()" (click)="loadClick.emit()">加载</button>
+    <button
+      type="button"
+      class="secondary"
+      [disabled]="decomposeDisabled()"
+      (click)="decomposeClick.emit()"
+    >
+      分解
+    </button>
+  </div>
+
+  <label class="field">
+    <span>已加载曲线</span>
+    <select
+      [value]="selectedId() ?? ''"
+      (change)="onSelect($event)"
+    >
+      <option value="">（未选择）</option>
+      @for (s of signals(); track s.id) {
+        <option [value]="s.id">{{ s.shortId }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="status-card">
+    <div class="row">
+      <span class="label">计算状态</span>
+      <span class="badge" [ngClass]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" class="ghost" [disabled]="!canLoadResult() || resultBusy()" (click)="loadResultClick.emit()">
+      加载分解结果
+    </button>
+  </div>
+</div>

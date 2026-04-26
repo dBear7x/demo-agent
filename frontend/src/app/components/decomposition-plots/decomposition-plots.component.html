@@ -1,0 +1,14 @@
+@if (components().length) {
+  <div class="subplots">
+    @for (c of components(); track c.index) {
+      <div
+        class="sub"
+        echarts
+        [initOpts]="{ height: 160 }"
+        [options]="optionFor(c)"
+      ></div>
+    }
+  </div>
+} @else {
+  <p class="empty">分解成功后可点击「加载分解结果」显示 10 个子图。</p>
+}
